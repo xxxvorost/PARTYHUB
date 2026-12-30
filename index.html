@@ -43,13 +43,15 @@ const ICONS={
   music:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>',
   words:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H9l-5 3v-6a8 8 0 0 1-1-4 8 8 0 0 1 8-8h2a8 8 0 0 1 8 7Z"/><path d="M8 10h8M8 14h5"/></svg>'
   ,spy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m4 4 16 16"/></svg>',
+  never:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 8h8M8 16h5"/></svg>',
   bluff:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="m8 9 8 6M16 9l-8 6"/><path d="M8 3v2M16 3v2"/></svg>'
 };
 const GAMES=[
   {title:'ПЛЕЙЛИСТ БАТТЛ',description:'Музыкальная битва для компании',icon:'music',href:'ПЛЕЙЛИСТ БАТЛ/index.html.html'},
   {title:'ВОРДАП',description:'Объясняй слова и набирай очки',icon:'words',href:'ВОРДАП/wordup.html'},
   {title:'ШПИОН',description:'Найди шпиона, пока он не раскрыл место',icon:'spy',href:'ШПИОН/index.html'},
-  {title:'ПИЗДЁЖ',description:'Торги, блеф и проверка знаний',icon:'bluff',href:'ПИЗДЁЖ/index.html'}
+  {title:'ПИЗДЁЖ',description:'Торги, блеф и проверка знаний',icon:'bluff',href:'ПИЗДЁЖ/index.html'},
+  {title:'НИКОГДА НЕ',description:'Честные карточки от лайта до харда',icon:'never',href:'НИКОГДА НЕ/index.html'}
 ];
 const list=document.getElementById('games');
 document.getElementById('count').textContent=`ИГР: ${GAMES.length}`;
