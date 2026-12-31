@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>ДОСЬЕ — ПАТИХАБ</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--panel2:#22252c;--line:#30343d;--text:#f4f5f7;--muted:#a3a8b3;--lime:#b9f36b;--ink:#151a0d;--danger:#ff7777;--olive:#252d1e;--olive-line:#465736;--olive-line2:#53633c}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-padding:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;overflow-wrap:anywhere}
+button,input,textarea{font:inherit}
+button,.btn{border:0;border-radius:14px;padding:14px 16px;font-weight:850;background:var(--lime);color:var(--ink);cursor:pointer;min-height:50px;transition:transform .15s,background .15s,opacity .15s;touch-action:manipulation;text-align:center}
+button:active,.btn:active{transform:scale(.98)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.danger{background:#462729;color:#ffd9d9}
+.wide{width:100%}
+.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+@media(hover:hover){button:not(:disabled):hover,.btn:hover{filter:brightness(1.04)}.secondary:hover,.ghost:hover{filter:none;background:#2a2e36}}
+.app{width:min(100%,720px);margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.brand-wrap{min-width:0}
+.brand{font-weight:950;letter-spacing:.09em;font-size:14px;white-space:nowrap}
+.brand i{font-style:normal;color:var(--lime)}
+.save{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hub-link{color:var(--muted);font-size:13px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:4px 0 4px 8px;flex:none}
+.screen{display:none}
+.screen.active{display:block;animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.tag{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.14em;line-height:1.35}
+h1{font-size:clamp(46px,13vw,78px);line-height:.96;letter-spacing:-.06em;margin:8px 0 12px;font-weight:950;overflow-wrap:anywhere}
+h2{font-size:22px;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
+.title-mid{font-size:clamp(32px,9vw,50px);line-height:.98;margin:10px 0 12px}
+p{margin:0}
+.lead{color:var(--muted);font-size:17px;line-height:1.5;max-width:56ch}
+.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}.center{text-align:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;margin:14px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row>*{min-width:0}
+.rules-trigger{margin:10px 0 12px;min-height:46px;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:13px;font-weight:800;letter-spacing:.08em}
+.hint-line{margin:-4px 0 10px}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin:8px 0}
+input[type=text],textarea{width:100%;color:var(--text);background:#111318;border:1px solid var(--line);border-radius:12px;outline:none;font-size:16px}
+input[type=text]{min-height:50px;padding:12px 13px}
+input[type=text]::placeholder,textarea::placeholder{color:#6c7280}
+input[type=text]:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 0 1px #b9f36b55}
+.player .remove{padding:8px;min-height:50px;border-radius:12px;font-size:18px;line-height:1}
+.error{color:var(--danger);font-size:13px;min-height:20px;margin:8px 0 0}
+#start{margin-top:8px}
+.rule{padding:15px;background:var(--olive);border:1px solid var(--olive-line2);border-radius:16px;margin:14px 0 0;display:grid;gap:9px}
+.rule-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;color:var(--muted);font-size:14px;line-height:1.45}
+.rule-row b{color:var(--lime);font-size:11px;letter-spacing:.08em;padding-top:3px}
+.progress{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;width:0;background:var(--lime);border-radius:inherit;transition:width .25s ease}
+.folder-seal{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--olive);border:1px solid var(--olive-line);color:var(--lime);margin:0 auto 14px}
+.folder-seal svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.handoff{text-align:center;padding:20px 17px}
+.step-top{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+.step-top .small{text-align:right;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.handoff .progress{margin:12px 0 4px}
+.progress-text{margin:0 0 16px;text-align:left}
+.handoff-label{font-size:11px;font-weight:900;letter-spacing:.15em;color:var(--muted)}
+.name-big{font-size:clamp(36px,11vw,58px);font-weight:950;line-height:1;letter-spacing:-.05em;margin:8px 0 12px;overflow-wrap:anywhere}
+.turn-meta{font-size:14px;color:var(--muted);margin-bottom:12px}
+.subject-pill{display:inline-block;max-width:100%;padding:8px 13px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--muted);margin-bottom:16px}
+.subject-pill b{color:var(--text);font-weight:850}
+.handoff-note{margin:12px 0 0;line-height:1.45}
+.text-btn{background:transparent;color:var(--muted);border:1px solid transparent;min-height:44px;padding:8px 12px;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+.text-btn:active{transform:none;color:var(--text)}
+.write-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.write-progress-num{font-size:13px;font-weight:850;color:var(--muted);white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
+.write-holder{display:flex;align-items:center;gap:9px;margin:12px 0 10px;flex-wrap:wrap}
+.write-holder b{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.dossier-card{background:linear-gradient(160deg,#1f241a,#191b20 58%);border:1px solid var(--olive-line2);border-radius:19px;overflow:hidden;box-shadow:0 14px 34px #0004}
+.dossier-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 15px;background:var(--olive);border-bottom:1px solid var(--olive-line)}
+.case-no{font-size:11px;font-weight:950;letter-spacing:.12em;color:var(--lime)}
+.case-meta{font-size:10px;font-weight:850;letter-spacing:.11em;color:var(--muted)}
+.dossier-body{padding:16px 15px 18px}
+.subject-name{font-size:clamp(30px,9vw,44px);font-weight:950;line-height:1.04;letter-spacing:-.045em;margin:2px 0 10px;overflow-wrap:anywhere}
+.subject-card .small{margin:0}
+.form-panel{margin-top:12px}
+.form-panel label{display:block;font-size:13px;font-weight:750;color:var(--muted);margin:0 0 7px}
+textarea{display:block;min-height:128px;padding:13px;resize:vertical;line-height:1.45}
+.field-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:5px 0 8px}
+.field-foot .error{margin:0;flex:1}
+.char{white-space:nowrap;padding-top:1px;font-variant-numeric:tabular-nums}
+.dossier-panel{text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:10px 6px}
+.stat b{display:block;font-size:24px;font-weight:950;line-height:1.05;color:var(--lime);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:10px;color:var(--muted);margin-top:3px;line-height:1.25;text-transform:uppercase;letter-spacing:.06em}
+.dossier-panel .small{line-height:1.5}
+#startReading{margin-top:14px}
+.reader-card{margin-top:2px}
+.reader-card.turn{animation:turn .22s ease-out}
+@keyframes turn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.authors-chip{display:inline-flex;align-items:center;min-height:24px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#191b20;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.09em;white-space:nowrap}
+.authors-chip.open{color:var(--lime);border-color:var(--olive-line2);background:var(--olive)}
+.reader-label{display:block;font-size:10px;font-weight:850;letter-spacing:.13em;color:var(--muted);margin-bottom:3px}
+.dossier-name{font-size:clamp(32px,10vw,50px);line-height:1;letter-spacing:-.05em;margin:0 0 14px;color:var(--text);font-weight:950;overflow-wrap:anywhere}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.fact{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;padding:12px 0;border-top:1px solid var(--line)}
+.fact:first-child{border-top:0;padding-top:2px}
+.fact-no{font-size:12px;font-weight:900;color:var(--lime);padding-top:3px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.fact-text{font-size:17px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}
+.fact-author{display:inline-block;max-width:100%;margin-top:5px;padding:4px 9px;border-radius:12px;background:var(--olive);border:1px solid var(--olive-line);font-size:12px;line-height:1.35;color:var(--muted)}
+.fact-author b{color:var(--lime);font-weight:850}
+.dossier-foot{padding-top:11px;margin-top:3px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.11em;font-weight:800;color:#747a86;text-align:center}
+.reader-nav{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:9px;margin-top:12px}
+.reader-nav button{padding:13px 8px;font-size:14px;min-height:52px;line-height:1.2}
+.reader-hint{margin-top:10px;line-height:1.45}
+.small-btn{min-height:42px;padding:8px 12px;font-size:13px;font-weight:750}
+#final .dossier-panel{margin-bottom:12px}
+.reveal-panel{margin:12px 0}
+.reveal-panel h2{font-size:21px;margin:3px 0 0}
+.reveal-panel .row{align-items:flex-start}
+.reveal-panel .small{margin:10px 0 12px;line-height:1.5}
+.actions{display:grid;gap:9px;margin:12px 0 2px}
+.rules-dialog{box-sizing:border-box;width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;background:#191b20;color:#f4f5f7;border:1px solid #30343d;border-radius:20px;padding:18px;font:16px/1.5 system-ui,sans-serif;margin:auto}
+.rules-dialog::backdrop{background:#000b}
+.rules-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rules-dialog h2{margin:0;font-size:24px}
+.rules-dialog h3{color:#b9f36b;font-size:17px;margin:18px 0 5px}
+.rules-dialog p,.rules-dialog li{color:#bfc3cc;overflow-wrap:anywhere}
+.rules-dialog p{margin:5px 0}
+.rules-dialog ol{padding-left:22px;margin:6px 0}
+.rules-dialog button{min-height:48px}
+.rules-dialog .rules-close{min-width:48px;background:#22252c;color:#f4f5f7;border:1px solid #30343d}
+.rules-dialog .rules-done{width:100%;margin-top:16px}
+@media(min-width:560px){.app{padding-top:24px;padding-bottom:40px}.panel{padding:20px}.handoff{padding:24px 22px}.dossier-body{padding:20px 20px 22px}.dossier-head{padding:11px 20px}}
+@media(max-width:360px){
+ .app{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ .brand{font-size:13px;letter-spacing:.05em}.hub-link{font-size:12px}
+ .panel{padding:14px;border-radius:17px}.rule{padding:13px}
+ .reader-nav button{font-size:13px;padding:12px 6px}
+ .fact{grid-template-columns:26px minmax(0,1fr);gap:7px}.fact-text{font-size:16px}
+ .stats{gap:6px}.stat{padding:9px 4px}.stat b{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+  <div class="brand-wrap"><div class="brand">ПАТИХАБ <i>●</i> ДОСЬЕ</div><div class="save" id="saveState">Автосохранение включено</div></div>
+  <a class="hub-link" href="../index.html">В ПАТИХАБ ↗</a>
+</header>
+
+<section id="setup" class="screen">
+  <button id="rulesOpen" class="rules-trigger" type="button">ПРАВИЛА ИГРЫ</button>
+  <div class="tag">АРХИВ КОМПАНИИ · ДЕЛО ОТКРЫТО</div>
+  <h1>ДОСЬЕ</h1>
+  <p class="lead">Каждый анонимно напишет по факту о каждом. В конце вы соберёте личные дела и зачитаете их вслух.</p>
+  <div class="panel">
+    <div class="row"><h2>Участники</h2><span class="small" id="playerCount">3 / 12</span></div>
+    <p class="small hint-line">От 3 до 12 человек. Имена должны быть разными.</p>
+    <div id="players"></div>
+    <button id="addPlayer" class="secondary wide" type="button">＋ ДОБАВИТЬ УЧАСТНИКА</button>
+    <p id="setupError" class="error" role="alert"></p>
+    <button id="start" class="wide" type="button">НАЧАТЬ ИГРУ</button>
+  </div>
+  <div class="rule">
+    <div class="rule-row"><b>01</b><span>Телефон идёт по кругу: один факт — один ход.</span></div>
+    <div class="rule-row"><b>02</b><span>Каждый напишет ровно по одному факту о каждом другом.</span></div>
+    <div class="rule-row"><b>03</b><span>Факты анонимны, пока все досье не прочитаны вслух.</span></div>
+  </div>
+</section>
+
+<section id="handoff" class="screen">
+  <div class="panel dossier-panel handoff">
+    <div class="step-top"><span class="tag" id="handoffTag">ПЕРЕДАЙТЕ ТЕЛЕФОН</span><span class="small" id="handoffSaved"></span></div>
+    <div class="progress"><i id="handoffBar"></i></div>
+    <p class="small progress-text" id="handoffProgress"></p>
+    <div class="folder-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13h8M8 16h5"/></svg></div>
+    <div class="handoff-label">ТЕЛЕФОН У</div>
+    <div class="name-big" id="handoffName"></div>
+    <div class="turn-meta" id="handoffMeta"></div>
+    <div class="subject-pill">Факт в досье: <b id="handoffSubject"></b></div>
+    <button id="handoffStart" class="wide" type="button"></button>
+    <p class="small handoff-note">Передай телефон следующему и убедись, что он открыл свой ход.</p>
+  </div>
+  <div class="center"><button id="resetGame" class="text-btn" type="button">Сменить состав участников</button></div>
+</section>
+
+<section id="write" class="screen">
+  <div class="write-top">
+    <div><div class="tag" id="writeRound"></div><div class="small" id="writeFactNo"></div></div>
+    <div class="write-progress-num" id="writeProgressNum"></div>
+  </div>
+  <div class="progress"><i id="writeBar"></i></div>
+  <div class="write-holder"><span class="tag">ПИШЕТ</span><b id="writeAuthor"></b></div>
+  <div class="dossier-card subject-card">
+    <div class="dossier-head"><span class="case-no" id="writeCase"></span><span class="case-meta">ФАКТ ДЛЯ ДОСЬЕ</span></div>
+    <div class="dossier-body">
+      <div class="subject-name" id="writeSubject"></div>
+      <p class="small">Один факт об этом человеке. Не подписывай его — автор останется анонимным до финала.</p>
+    </div>
+  </div>
+  <div class="panel form-panel">
+    <label for="factInput">Твой факт</label>
+    <textarea id="factInput" maxlength="280" rows="4" placeholder="Например: однажды…" enterkeyhint="enter" autocomplete="off"></textarea>
+    <div class="field-foot"><span class="error" id="writeError" role="alert"></span><span class="small char" id="charCount">0 / 280</span></div>
+    <button id="submitFact" class="wide" type="button">СОХРАНИТЬ ФАКТ →</button>
+  </div>
+  <div class="center"><button id="resetGameWrite" class="text-btn" type="button">Прервать и сменить состав</button></div>
+</section>
+
+<section id="assembled" class="screen">
+  <div class="panel dossier-panel">
+    <div class="folder-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m9 13 2 2 4-4"/></svg></div>
+    <div class="tag">СБОР ЗАВЕРШЁН</div>
+    <h1 class="title-mid">ДОСЬЕ ГОТОВЫ</h1>
+    <p class="muted">Все факты собраны и перемешаны. Авторы пока скрыты.</p>
+    <div class="stats" id="assembledStats"></div>
+    <p class="small">Передайте телефон тому, кто будет читать досье вслух. Досье идут по порядку участников.</p>
+    <button id="startReading" class="wide" type="button">ОТКРЫТЬ ПЕРВОЕ ДОСЬЕ →</button>
+  </div>
+</section>
+
+<section id="reader" class="screen">
+  <div class="write-top">
+    <div><div class="tag" id="readerTag"></div><div class="small" id="readerCount"></div></div>
+    <button id="readerExit" class="ghost small-btn" type="button" hidden>К ИТОГАМ</button>
+  </div>
+  <div class="progress"><i id="readerBar"></i></div>
+  <article class="dossier-card reader-card" id="readerCard">
+    <div class="dossier-head"><span class="case-no" id="readerCase"></span><span class="authors-chip" id="authorsChip"></span></div>
+    <div class="dossier-body">
+      <div class="reader-label">ДОСЬЕ УЧАСТНИКА</div>
+      <h2 class="dossier-name" id="readerName"></h2>
+      <ol class="facts" id="readerFacts"></ol>
+      <div class="dossier-foot">ПАТИХАБ · ЛИЧНОЕ ДЕЛО · <span id="readerFootNo"></span></div>
+    </div>
+  </article>
+  <div class="reader-nav">
+    <button id="readerPrev" class="secondary" type="button">← НАЗАД</button>
+    <button id="readerNext" type="button">ДАЛЬШЕ →</button>
+  </div>
+  <p class="small center reader-hint" id="readerHint"></p>
+</section>
+
+<section id="final" class="screen">
+  <div class="panel dossier-panel">
+    <div class="folder-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m9 13 2 2 4-4"/></svg></div>
+    <div class="tag">ДЕЛО ЗАКРЫТО</div>
+    <h1 class="title-mid">ЧТЕНИЕ ЗАВЕРШЕНО</h1>
+    <p class="muted" id="finalSummary"></p>
+    <div class="stats" id="finalStats"></div>
+  </div>
+  <div class="panel reveal-panel">
+    <div class="row"><div><div class="tag">АВТОРСТВО ФАКТОВ</div><h2 id="authorsTitle"></h2></div><span class="authors-chip" id="authorsChipFinal"></span></div>
+    <p class="small" id="authorsHint"></p>
+    <button id="toggleAuthors" class="secondary wide" type="button"></button>
+  </div>
+  <div class="actions">
+    <button id="review" class="secondary wide" type="button">ПЕРЕСМОТРЕТЬ ДОСЬЕ</button>
+    <button id="again" class="wide" type="button">СЫГРАТЬ ЕЩЁ РАЗ</button>
+    <a class="btn secondary wide" href="../index.html">ВЕРНУТЬСЯ В ПАТИХАБ</a>
+  </div>
+  <div class="center"><button id="editPlayers" class="text-btn" type="button">ИЗМЕНИТЬ СОСТАВ УЧАСТНИКОВ</button></div>
+</section>
+</main>
+
+<dialog id="rulesDialog" class="rules-dialog" aria-labelledby="rulesTitle">
+  <div class="rules-head"><h2 id="rulesTitle">Правила «ДОСЬЕ»</h2><button id="rulesClose" class="rules-close" type="button" aria-label="Закрыть">×</button></div>
+  <h3>Цель</h3>
+  <p>Собрать анонимные факты обо всех участниках и превратить их в личные досье, которые компания зачитает вслух.</p>
+  <h3>Как проходит игра</h3>
+  <ol>
+    <li>В игре от 3 до 12 человек. Все используют один телефон и передают его по кругу.</li>
+    <li>На каждом ходу участник пишет один факт о другом человеке: наблюдение, привычку, забавную историю или предположение.</li>
+    <li>За круг каждый пишет по одному факту. Кругов столько, сколько участников, кроме одного. Так каждый напишет ровно по одному факту о каждом другом.</li>
+    <li>После каждого ответа телефон передаётся следующему. Никто не видит чужие ответы, а имя автора не показывается.</li>
+  </ol>
+  <h3>Досье и авторы</h3>
+  <p>Когда все факты собраны, они перемешиваются и складываются в досье. Досье читаются вслух по очереди. До конца чтения авторы скрыты. После чтения можно раскрыть авторство и пересмотреть все досье.</p>
+  <h3>Сохранение</h3>
+  <p>Прогресс и введённые факты сохраняются в этом браузере. Если случайно обновить страницу, игра продолжится с того же места.</p>
+  <button id="rulesDone" class="rules-done" type="button">ПОНЯТНО</button>
+</dialog>
+
+<script>
+(()=>{'use strict';
+const KEY='dosie_game_v1',VERSION=1,MIN_P=3,MAX_P=12,MAX_FACT=280;
+const PHASES=new Set(['setup','handoff','write','assembled','reading','review','final']);
+const $=id=>document.getElementById(id);
+let state=null,guardUntil=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+function plural(n,one,few,many){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return many;if(b>1&&b<5)return few;if(b===1)return one;return many}
+function hit(){const now=Date.now();if(now<guardUntil)return false;guardUntil=now+280;return true}
+function defaultSetup(){return {v:VERSION,phase:'setup',draft:['','','']}}
+function taskAt(k,n){const round=Math.floor(k/n),step=k%n;return {round,step,author:step,subject:(step+round+1)%n}}
+function totalFor(n){return n*(n-1)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function getStore(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function setSave(text,bad){const el=$('saveState');if(!el)return;el.textContent=text;el.style.color=bad?'var(--danger)':''}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));setSave('Сохранено')}catch(e){setSave('Не удалось сохранить',true)}}
+function isInt(x){return Number.isInteger(x)}
+function cleanNames(raw){
+  if(!Array.isArray(raw))return null;
+  const names=raw.map(x=>typeof x==='string'?x.trim().replace(/\s+/g,' '):'');
+  if(names.length<MIN_P||names.length>MAX_P)return null;
+  if(names.some(x=>!x||x.length>24))return null;
+  if(new Set(names.map(x=>x.toLocaleLowerCase('ru'))).size!==names.length)return null;
+  return names;
+}
+function cleanEntries(raw,n){
+  if(!Array.isArray(raw)||raw.length>=totalFor(n))return null;
+  const out=[];
+  for(let k=0;k<raw.length;k++){
+    const e=raw[k],t=taskAt(k,n);
+    if(!e||e.author!==t.author||e.subject!==t.subject||typeof e.text!=='string')return null;
+    const text=e.text.replace(/\r\n/g,'\n').trim();
+    if(!text||text.length>MAX_FACT)return null;
+    out.push({author:e.author,subject:e.subject,text});
+  }
+  return out;
+}
+function cleanDossiers(raw,n){
+  if(!Array.isArray(raw)||raw.length!==n)return null;
+  const out=[];
+  for(let i=0;i<n;i++){
+    const d=raw[i];
+    if(!d||d.subject!==i||!Array.isArray(d.facts)||d.facts.length!==n-1)return null;
+    const seen=new Set(),facts=[];
+    for(const f of d.facts){
+      if(!f||!isInt(f.author)||f.author<0||f.author>=n||f.author===i||seen.has(f.author)||typeof f.text!=='string')return null;
+      const text=f.text.replace(/\r\n/g,'\n').trim();
+      if(!text||text.length>MAX_FACT)return null;
+      seen.add(f.author);facts.push({author:f.author,text});
+    }
+    if(seen.size!==n-1)return null;
+    out.push({subject:i,facts});
+  }
+  return out;
+}
+function normalizeState(raw){
+  if(!raw||typeof raw!=='object'||raw.v!==VERSION||!PHASES.has(raw.phase))return null;
+  if(raw.phase==='setup'){
+    let draft=Array.isArray(raw.draft)?raw.draft.slice(0,MAX_P).map(x=>typeof x==='string'?x.slice(0,24):''):['','',''];
+    if(draft.length<MIN_P)return defaultSetup();
+    return {v:VERSION,phase:'setup',draft};
+  }
+  const names=cleanNames(raw.names);if(!names)return null;
+  const n=names.length;
+  if(raw.phase==='handoff'||raw.phase==='write'){
+    const entries=cleanEntries(raw.entries,n);if(!entries)return null;
+    return {v:VERSION,phase:raw.phase,names,entries,dossiers:[],draftText:raw.phase==='write'&&typeof raw.draftText==='string'?raw.draftText.replace(/\r\n/g,'\n').slice(0,MAX_FACT):'',reveal:false,view:0};
+  }
+  const dossiers=cleanDossiers(raw.dossiers,n);if(!dossiers)return null;
+  if(raw.phase==='assembled')return {v:VERSION,phase:'assembled',names,entries:[],dossiers,draftText:'',reveal:false,view:0};
+  let view=isInt(raw.view)?Math.min(Math.max(raw.view,0),n-1):0;
+  const canReveal=raw.phase==='final'||raw.phase==='review';
+  return {v:VERSION,phase:raw.phase,names,entries:[],dossiers,draftText:'',reveal:canReveal&&raw.reveal===true,view:raw.phase==='final'?0:view};
+}
+function loadState(){return normalizeState(getStore())}
+function currentTask(){return taskAt(state.entries.length,state.names.length)}
+function completedFacts(){return (state.phase==='handoff'||state.phase==='write')?state.entries.length:totalFor(state.names.length)}
+function resultStats(n){
+  const total=totalFor(n);
+  return `<div class="stat"><b>${n}</b><span>${plural(n,'участник','участника','участников')}</span></div>`+
+    `<div class="stat"><b>${total}</b><span>${plural(total,'факт','факта','фактов')}</span></div>`+
+    `<div class="stat"><b>${n}</b><span>досье</span></div>`;
+}
+function startGame(names){
+  state={v:VERSION,phase:'handoff',names:names.slice(),entries:[],dossiers:[],draftText:'',reveal:false,view:0};
+  save();render();
+}
+function assemble(){
+  const n=state.names.length;
+  state.dossiers=state.names.map((_,subject)=>({subject,facts:shuffle(state.entries.filter(e=>e.subject===subject).map(e=>({author:e.author,text:e.text})))}));
+  state.entries=[];state.phase='assembled';state.view=0;state.reveal=false;state.draftText='';
+}
+function screenForPhase(){return (state.phase==='reading'||state.phase==='review')?'reader':state.phase}
+function render(opts){
+  const scr=screenForPhase();
+  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===scr));
+  ({setup:renderSetup,handoff:renderHandoff,write:renderWrite,assembled:renderAssembled,reader:renderReader,final:renderFinal})[scr]();
+  if(!opts||!opts.keepScroll)window.scrollTo(0,0);
+}
+function renderSetup(){
+  const draft=state.draft;
+  $('playerCount').textContent=`${draft.length} / ${MAX_P}`;
+  $('players').innerHTML=draft.map((name,i)=>`<div class="player"><input type="text" data-player="${i}" value="${esc(name)}" placeholder="Имя участника" maxlength="24" aria-label="Имя участника ${i+1}" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="remove danger" type="button" data-remove="${i}" aria-label="Удалить участника ${i+1}" ${draft.length<=MIN_P?'disabled':''}>×</button></div>`).join('');
+  $('addPlayer').disabled=draft.length>=MAX_P;
+  document.querySelectorAll('[data-player]').forEach(inp=>inp.addEventListener('input',()=>{
+    state.draft[+inp.dataset.player]=inp.value;$('setupError').textContent='';save();
+  }));
+  document.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
+    if(!hit()||state.draft.length<=MIN_P)return;
+    state.draft.splice(+btn.dataset.remove,1);$('setupError').textContent='';save();renderSetup();
+  }));
+}
+function focusPlayer(i){const el=document.querySelector(`[data-player="${i}"]`);if(el)el.focus()}
+function validateSetup(){
+  const err=$('setupError');
+  if(state.draft.length<MIN_P){err.textContent=`Нужно минимум ${MIN_P} участника.`;return null}
+  if(state.draft.length>MAX_P){err.textContent=`Можно добавить не больше ${MAX_P} участников.`;return null}
+  const names=state.draft.map(x=>x.trim().replace(/\s+/g,' '));
+  const empty=names.findIndex(x=>!x);
+  if(empty>=0){err.textContent='Впиши имена всех участников.';focusPlayer(empty);return null}
+  const tooLong=names.findIndex(x=>x.length>24);
+  if(tooLong>=0){err.textContent='Имя участника — не длиннее 24 символов.';focusPlayer(tooLong);return null}
+  const seen=new Map();
+  for(let i=0;i<names.length;i++){
+    const key=names[i].toLocaleLowerCase('ru');
+    if(seen.has(key)){err.textContent='Имена участников должны различаться.';focusPlayer(i);return null}
+    seen.set(key,i);
+  }
+  err.textContent='';return names;
+}
+function renderHandoff(){
+  const n=state.names.length,done=state.entries.length,total=totalFor(n),t=currentTask();
+  $('handoffTag').textContent=done>0?'ФАКТ СОХРАНЁН ✓':'ПЕРЕДАЙТЕ ТЕЛЕФОН';
+  $('handoffSaved').textContent=`${pad(done)} / ${total}`;
+  $('handoffBar').style.width=`${(done/total)*100}%`;
+  $('handoffProgress').textContent=`Собрано ${done} из ${total} фактов · осталось ${total-done}`;
+  $('handoffName').textContent=state.names[t.author];
+  $('handoffMeta').textContent=`Раунд ${t.round+1} из ${n-1} · Ход ${t.step+1} из ${n}`;
+  $('handoffSubject').textContent=state.names[t.subject];
+  $('handoffStart').textContent=`Я ${state.names[t.author]} — ${done>0?'ПРОДОЛЖИТЬ':'НАЧАТЬ'}`;
+}
+function renderWrite(){
+  const n=state.names.length,done=state.entries.length,total=totalFor(n),t=currentTask();
+  $('writeRound').textContent=`РАУНД ${t.round+1} ИЗ ${n-1}`;
+  $('writeFactNo').textContent=`Факт ${done+1} из ${total} · осталось ${total-done}`;
+  $('writeProgressNum').textContent=`${pad(done)} / ${total}`;
+  $('writeBar').style.width=`${(done/total)*100}%`;
+  $('writeAuthor').textContent=state.names[t.author];
+  $('writeCase').textContent=`ДЕЛО № ${pad(t.subject+1)}`;
+  $('writeSubject').textContent=state.names[t.subject];
+  const ta=$('factInput');ta.value=state.draftText||'';
+  $('charCount').textContent=`${ta.value.length} / ${MAX_FACT}`;
+  $('writeError').textContent='';
+}
+function renderAssembled(){
+  const n=state.names.length;
+  $('assembledStats').innerHTML=resultStats(n);
+}
+function renderReader(){
+  const n=state.names.length,i=Math.min(Math.max(state.view,0),n-1),d=state.dossiers[i];
+  const reviewing=state.phase==='review',showAuthors=reviewing&&state.reveal===true;
+  $('readerTag').textContent=reviewing?'ПРОСМОТР ДОСЬЕ':'ЧТЕНИЕ ДОСЬЕ';
+  $('readerCount').textContent=`Досье ${i+1} из ${n}`;
+  $('readerExit').hidden=!reviewing;
+  $('readerBar').style.width=`${((i+1)/n)*100}%`;
+  $('readerCase').textContent=`ДЕЛО № ${pad(i+1)}`;
+  $('authorsChip').textContent=showAuthors?'АВТОРЫ ОТКРЫТЫ':'АВТОРЫ СКРЫТЫ';
+  $('authorsChip').classList.toggle('open',showAuthors);
+  $('readerName').textContent=state.names[i];
+  $('readerFacts').innerHTML=d.facts.map((f,idx)=>{
+    const author=showAuthors?`<span class="fact-author">Автор: <b>${esc(state.names[f.author])}</b></span>`:'';
+    return `<li class="fact"><span class="fact-no">${pad(idx+1)}</span><div><div class="fact-text">${esc(f.text)}</div>${author}</div></li>`;
+  }).join('');
+  $('readerFootNo').textContent=`№ ${pad(i+1)}`;
+  $('readerPrev').disabled=i===0;
+  const last=i===n-1;
+  $('readerNext').textContent=last?(reviewing?'К ИТОГАМ →':'ЗАВЕРШИТЬ ЧТЕНИЕ →'):'ДАЛЬШЕ →';
+  $('readerHint').textContent=last&&!reviewing?'Это последнее досье. Заверши чтение, чтобы перейти к итогам.':(reviewing?(showAuthors?'Под каждым фактом указан его автор.':'Авторы скрыты. Раскрыть их можно на экране итогов.'):'Авторы скрыты до завершения чтения всех досье.');
+  const card=$('readerCard');card.classList.remove('turn');void card.offsetWidth;card.classList.add('turn');
+}
+function renderFinal(){
+  const n=state.names.length,total=totalFor(n),revealed=state.reveal===true;
+  const namesWord=plural(n,'участник','участника','участников'),factsWord=plural(total,'факт','факта','фактов');
+  $('finalSummary').textContent=`${n} ${namesWord} · ${total} ${factsWord} · ${n} досье`;
+  $('finalStats').innerHTML=resultStats(n);
+  $('authorsTitle').textContent=revealed?'Авторы раскрыты':'Авторы скрыты';
+  $('authorsChipFinal').textContent=revealed?'ОТКРЫТО':'СКРЫТО';
+  $('authorsChipFinal').classList.toggle('open',revealed);
+  $('authorsHint').textContent=revealed?'Под каждым фактом в досье указано, кто его написал. Можно пересмотреть все досье ещё раз.':'Нажми «Раскрыть авторов» — откроются досье, где под каждым фактом будет указано, кто его написал.';
+  $('toggleAuthors').textContent=revealed?'СКРЫТЬ АВТОРОВ':'РАСКРЫТЬ АВТОРОВ';
+  $('review').textContent=revealed?'ДОСЬЕ С АВТОРАМИ':'ПЕРЕСМОТРЕТЬ ДОСЬЕ';
+}
+function finishReader(){
+  const wasReading=state.phase==='reading';
+  state.phase='final';state.view=0;
+  if(wasReading)state.reveal=false;
+  save();render();
+}
+function readerGo(delta){
+  if(state.phase!=='reading'&&state.phase!=='review')return;
+  const n=state.names.length,target=state.view+delta;
+  if(target<0)return;
+  if(target>=n){if(!hit())return;finishReader();return}
+  if(!hit())return;
+  state.view=target;save();renderReader();window.scrollTo(0,0);
+}
+function bind(){
+  $('rulesOpen').addEventListener('click',()=>{const d=$('rulesDialog');if(!hit()||d.open)return;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')});
+  const rules=$('rulesDialog');
+  $('rulesClose').addEventListener('click',()=>rules.close());
+  $('rulesDone').addEventListener('click',()=>rules.close());
+  rules.addEventListener('click',e=>{const r=rules.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)rules.close()});
+  $('addPlayer').addEventListener('click',()=>{
+    if(state.draft.length>=MAX_P||!hit())return;
+    state.draft.push('');$('setupError').textContent='';save();renderSetup();
+    const inputs=document.querySelectorAll('[data-player]');if(inputs.length)inputs[inputs.length-1].focus();
+  });
+  $('start').addEventListener('click',()=>{
+    const names=validateSetup();if(!names||!hit())return;startGame(names);
+  });
+  $('handoffStart').addEventListener('click',()=>{
+    if(state.phase!=='handoff'||!hit())return;
+    state.phase='write';state.draftText='';save();render();
+  });
+  const resetToSetup=()=>{
+    if(!hit())return;
+    if(!confirm('Начать заново? Все собранные факты будут удалены.'))return;
+    state={v:VERSION,phase:'setup',draft:state.names.slice()};save();render();
+  };
+  $('resetGame').addEventListener('click',resetToSetup);
+  $('resetGameWrite').addEventListener('click',resetToSetup);
+  $('factInput').addEventListener('input',()=>{
+    const el=$('factInput'),v=el.value;
+    $('charCount').textContent=`${v.length} / ${MAX_FACT}`;
+    $('writeError').textContent='';
+    if(state.phase==='write'){state.draftText=v;save()}
+  });
+  $('submitFact').addEventListener('click',()=>{
+    if(state.phase!=='write')return;
+    const ta=$('factInput'),text=ta.value.replace(/\r\n/g,'\n').trim();
+    if(!text){$('writeError').textContent='Впиши факт, прежде чем сохранить.';ta.focus();return}
+    if(text.length>MAX_FACT){$('writeError').textContent='Факт получился слишком длинным.';return}
+    if(!hit())return;
+    const n=state.names.length,t=currentTask();
+    state.entries.push({author:t.author,subject:t.subject,text});
+    state.draftText='';ta.value='';
+    if(state.entries.length>=totalFor(n))assemble();else state.phase='handoff';
+    save();render();
+  });
+  $('startReading').addEventListener('click',()=>{
+    if(state.phase!=='assembled'||!hit())return;
+    state.phase='reading';state.view=0;state.reveal=false;save();render();
+  });
+  $('readerPrev').addEventListener('click',()=>readerGo(-1));
+  $('readerNext').addEventListener('click',()=>readerGo(1));
+  $('readerExit').addEventListener('click',()=>{
+    if(state.phase!=='review'||!hit())return;
+    state.phase='final';state.view=0;save();render();
+  });
+  $('toggleAuthors').addEventListener('click',()=>{
+    if(state.phase!=='final'||!hit())return;
+    if(!state.reveal){state.reveal=true;state.phase='review';state.view=0;save();render();}
+    else{state.reveal=false;save();renderFinal();}
+  });
+  $('review').addEventListener('click',()=>{
+    if(state.phase!=='final'||!hit())return;
+    state.phase='review';state.view=0;save();render();
+  });
+  $('again').addEventListener('click',()=>{
+    if(state.phase!=='final'||!hit())return;
+    startGame(state.names);
+  });
+  $('editPlayers').addEventListener('click',()=>{
+    if(state.phase!=='final'||!hit())return;
+    state={v:VERSION,phase:'setup',draft:state.names.slice()};save();render();
+  });
+}
+const saved=loadState();
+state=saved||defaultSetup();
+setSave(saved?'Прогресс восстановлен':'Автосохранение включено');
+bind();
+render();
+})();
+</script>
+</body>
+</html>
