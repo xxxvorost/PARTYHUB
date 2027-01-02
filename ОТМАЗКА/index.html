@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>ОТМАЗКА — ПАТИХАБ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div><div class="brand">ПАТИХАБ <i>●</i> ОТМАЗКА</div><div class="save" id="saveState">Автосохранение включено</div></div>
+    <a class="hub-link" href="../index.html">В ПАТИХАБ ↗</a>
+  </header>
+
+  <section class="screen active" id="setup">
+    <button class="rules-trigger" id="rulesOpen" type="button">ПРАВИЛА ИГРЫ</button>
+    <div class="tag">ИГРА НА УБЕДИТЕЛЬНОСТЬ</div><h1>ОТМАЗКА</h1>
+    <p class="lead">Ситуация звучит безнадёжно. Твоя задача — объяснить её так, чтобы компания поверила.</p>
+    <div class="panel"><div class="section-head"><h2>Игроки</h2><span class="small" id="playerCount"></span></div>
+      <p class="small">Ведущий — отдельная роль за телефоном. Он читает ситуацию, запускает таймер и записывает голоса. Все игроки по очереди защищают свою версию.</p>
+      <div id="players" class="players"></div>
+      <div class="actions"><button class="secondary" id="addPlayer" type="button">＋ ДОБАВИТЬ ИГРОКА</button></div>
+    </div>
+    <div class="panel settings">
+      <h2>Настройки раунда</h2>
+      <div class="setting-grid">
+        <label>Подготовка ответа<select id="duration"><option value="30">30 секунд</option><option value="45" selected>45 секунд</option><option value="60">60 секунд</option><option value="90">90 секунд</option></select></label>
+        <label>Количество раундов<select id="rounds"><option value="3">3 раунда</option><option value="5" selected>5 раундов</option><option value="7">7 раундов</option><option value="10">10 раундов</option><option value="all">Каждый игрок</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="useCondition" checked><span><b>Дополнительные условия</b><small>Случайное условие нужно выполнить, чтобы получить +1 очко.</small></span></label>
+      <p id="setupError" class="error" role="alert"></p><button class="wide" id="startGame" type="button">НАЧАТЬ ИГРУ</button>
+    </div>
+    <button id="resume" class="wide secondary" type="button" hidden>ПРОДОЛЖИТЬ ИГРУ</button>
+  </section>
+
+  <section class="screen" id="prompt">
+    <div class="game-head"><div><div class="tag" id="promptRound">РАУНД 1</div><div class="small" id="promptProgress"></div></div><button class="ghost" id="promptMenu" type="button">В меню</button></div>
+    <div class="panel scenario"><div class="tag">СИТУАЦИЯ · <span id="scenarioCategory"></span></div><h2 id="scenarioText" class="scenario-text"></h2>
+      <div class="condition" id="conditionBox"><div class="tag">ДОПОЛНИТЕЛЬНОЕ УСЛОВИЕ</div><p id="conditionText"></p></div>
+      <div class="actions"><button class="secondary" id="reroll" type="button">↻ ДРУГАЯ СИТУАЦИЯ</button><button class="wide" id="startPrep" type="button">ПЕРЕДАТЬ ХОД И НАЧАТЬ ПОДГОТОВКУ</button></div>
+      <p class="small center">Ведущий зачитывает ситуацию и условие вслух. Отвечающий — <b id="answererPrompt"></b>.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="prep">
+    <div class="game-head"><div><div class="tag" id="prepRound"></div><div class="small" id="prepPlayer"></div></div><button class="ghost" id="prepMenu" type="button">В меню</button></div>
+    <div class="panel"><div class="turn-names" id="prepWho"></div><div class="timer" id="timer" aria-live="off">45</div><div class="progress"><i id="timerProgress"></i></div>
+      <p class="small center" id="timerHint">Придумай убедительную версию и не забудь условие.</p><div class="paused-note" id="pausedNote" hidden>ТАЙМЕР НА ПАУЗЕ</div>
+      <div class="timer-actions"><button class="secondary" id="pauseTimer" type="button">ПАУЗА</button><button class="danger" id="endPrep" type="button">ЗАКОНЧИТЬ ВРЕМЯ</button></div>
+      <button class="wide" id="goAnswer" type="button" hidden>Я ГОТОВ(А) — ОТВЕЧАЮ</button>
+    </div>
+  </section>
+
+  <section class="screen" id="answer">
+    <div class="game-head"><div><div class="tag" id="answerRound"></div><div class="small">Время объяснить свою версию</div></div><button class="ghost" id="answerMenu" type="button">В меню</button></div>
+    <div class="panel center"><div class="tag">СЛОВО ЗА ОТВЕЧАЮЩИМ</div><h2 class="answer-name" id="answerName"></h2><div class="answer-scenario" id="answerScenario"></div><div class="condition compact" id="answerCondition"><div class="tag">НЕ ЗАБУДЬ УСЛОВИЕ</div><p id="answerConditionText"></p><div class="condition-check"><button class="secondary" id="conditionNo" type="button" aria-pressed="false">НЕ ВЫПОЛНИЛ(А)</button><button id="conditionYes" type="button" aria-pressed="false">ВЫПОЛНИЛ(А) · +1</button></div><p class="small" id="conditionStatus">Ведущий отмечает выполнение условия после ответа.</p></div><button class="wide" id="toVote" type="button">ОТВЕТ ЗАВЕРШЁН — ГОЛОСОВАНИЕ</button></div>
+  </section>
+
+  <section class="screen" id="vote">
+    <div class="game-head"><div><div class="tag" id="voteRound"></div><div class="small" id="voteProgress"></div></div><button class="ghost" id="voteMenu" type="button">В меню</button></div>
+    <div class="panel center"><div class="tag">УБЕДИЛА ЛИ ОТМАЗКА?</div><h2 class="voter-name" id="voterName"></h2><p class="small" id="voterIndex"></p><p class="small vote-target">Оцените ответ <b id="voteAnswerer"></b>. Отвечающий не голосует.</p><div class="vote-actions"><button id="believed" type="button">УБЕДИЛ · +1</button><button id="notBelieved" class="secondary" type="button">НЕ УБЕДИЛ</button></div><p class="small center no-result">Результаты откроются после последнего голоса.</p></div>
+  </section>
+
+  <section class="screen" id="result">
+    <div class="tag" id="resultRound">ИТОГ РАУНДА</div><div class="panel center"><div class="tag">ОТМАЗЫВАЛСЯ(АСЬ)</div><h2 class="answer-name" id="resultName"></h2><p class="small">Голоса компании</p><div class="vote-totals"><div><b id="yesCount">0</b><span>УБЕДИЛИ</span></div><div><b id="noCount">0</b><span>НЕ УБЕДИЛИ</span></div></div><div class="meter"><i id="convictionBar"></i></div><div class="conviction" id="convictionPct"></div><p id="conditionResult" class="condition-result"></p><div class="points-line"><span>Набрано за раунд</span><b id="roundPoints"></b></div></div>
+    <div id="scoreboard" class="scoreboard"></div><button class="wide" id="nextRound" type="button">СЛЕДУЮЩИЙ РАУНД</button>
+  </section>
+
+  <section class="screen" id="final">
+    <div class="tag">ИГРА ОКОНЧЕНА</div><h1 class="final-title">ВЕРДИКТ</h1><p class="lead">Вот кто убедительнее всех выкрутился.</p><div id="finalBoard" class="final-board"></div><div class="panel small" id="finalStats"></div><div class="actions"><button id="playAgain" class="wide" type="button">НОВАЯ ИГРА</button><a class="btn secondary wide" href="../index.html">В ПАТИХАБ ↗</a></div>
+  </section>
+</main>
+<dialog id="rulesDialog" class="rules-dialog" aria-labelledby="rulesTitle"><div class="rules-head"><h2 id="rulesTitle">Правила «ОТМАЗКИ»</h2><button id="rulesClose" class="rules-close" type="button" aria-label="Закрыть правила">×</button></div><h3>Как играть</h3><ol><li>Ведущий зачитывает ситуацию и случайное условие (если оно включено).</li><li>Отвечающий получает время на подготовку, затем вслух защищает свою версию.</li><li>Каждый другой участник, включая ведущего, по очереди голосует: убедила отмазка или нет. Отвечающий не голосует.</li><li>За каждый голос «Убедил» начисляется 1 очко. Выполненное условие приносит ещё 1 очко.</li><li>После заданного числа раундов победитель определяется по очкам; при равенстве выше тот, у кого больше успешных отмазок, затем выше убедительность.</li></ol><p>Телефон остаётся у ведущего. Голосование открытое: ведущий записывает выбор каждого игрока, промежуточный результат скрыт.</p><button class="wide" id="rulesDone" type="button">ПОНЯТНО</button></dialog>
+<script src="situations.js"></script><script src="script.js"></script>
+</body>
+</html>
